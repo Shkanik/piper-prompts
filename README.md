@@ -34,8 +34,12 @@ After reloading the test dialplan, dial 7811 from that endpoint. Expect a single
 Russian test message followed by hangup. The Playback path omits .wav.
 No production configuration or credentials are required.
 
-## Verification and release
+## Verification
 
-Tests use a stub synthesizer and real FFmpeg. They do not verify a voice or PBX.
-Experimental version. Real Piper synthesis and Asterisk playback have not been verified.
-No third-party voices or executables are bundled.
+This experimental version was tested with a stub synthesizer and real FFmpeg.
+Real Piper synthesis and Asterisk playback have not been verified.
+
+## License
+
+Piper Prompts for Asterisk is licensed under the [GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only).
+Piper, FFmpeg, Asterisk and voice models are separate components with their own licenses. They are not bundled here.

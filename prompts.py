@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Build local Asterisk prompts from a UTF-8 JSON phrase book."""
 import argparse
 import json
