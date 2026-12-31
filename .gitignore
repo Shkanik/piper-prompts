@@ -1,0 +1,6 @@
+output/
+*.wav
+*.onnx*
+__pycache__/
+.venv/
+.env*

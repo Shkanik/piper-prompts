@@ -1,0 +1,5 @@
+; Isolated lab context. Use an unused extension on a test PBX.
+[piper-demo]
+exten => 7811,1,Answer()
+ same => n,Playback(custom/piper/test)
+ same => n,Hangup()
