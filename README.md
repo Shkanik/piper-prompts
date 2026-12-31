@@ -7,6 +7,37 @@ phrase from stdin per invocation. FFmpeg converts the result to mono 8 kHz
 16-bit PCM WAV. Asterisk only plays finished files. This tool does not dial,
 connect to a PBX, or require access to a ticketing system.
 
+## Implementation checklist
+
+The [generator](prompts.py) prepares audio files locally. For example, the
+`new-request` entry in [demo.json](demo.json) becomes `output/new-request.wav`.
+You can reuse the same recording for every new request.
+
+- [x] Load a UTF-8 JSON phrase book and generate one WAV per entry.
+- [x] Validate file IDs and phrase lengths before synthesis. Collapse repeated whitespace.
+- [x] Pass each phrase to the local Piper CLI through standard input. Select a model by path and override the executable with `--piper`.
+- [x] Convert audio with FFmpeg to mono 8 kHz, 16-bit PCM. Check the WAV format and reject empty recordings.
+- [x] Limit each Piper run to 90 seconds and each FFmpeg conversion to 30 seconds.
+- [x] Stage files in a temporary directory until all conversions pass. Preserve existing files unless `--replace` is set.
+- [x] Include two Russian sample prompts and an [Asterisk dialplan example](extensions.conf.example) for extension 7811.
+- [x] Provide [four automated tests](test_prompts.py) covering audio conversion, invalid input, overwrite protection and cleanup after a failed synthesis.
+
+## Roadmap
+
+The following steps are planned for the public project. The current CLI stops after writing WAV files.
+
+### Verify audio and playback
+
+- [ ] Generate both sample prompts with a real Piper voice and listen for pronunciation and clipping.
+- [ ] Play the test prompt through Asterisk on an isolated extension and verify that the call ends after playback.
+
+### Optional notification services
+
+- [ ] Add an outbound call worker that plays a selected recording to the assigned responder and records the call result.
+- [ ] Add a GSM modem adapter for SMS alerts to assigned responders during internet outages.
+- [ ] Add an offline phone menu for choosing a department and registering a request locally.
+- [ ] Queue offline requests and synchronize them when connectivity returns, with duplicate notification checks.
+
 ## Quick start on Linux
 
 Use Python 3.10+, FFmpeg and a [Piper CLI](https://github.com/OHF-Voice/piper1-gpl)
